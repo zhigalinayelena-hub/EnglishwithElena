@@ -60,6 +60,10 @@ button.green{background:#76ad2d}
 .flash-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .counter{font-weight:bold;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:15px}
+.submission-status{display:none;margin-top:12px;font-weight:bold}
+.submission-status.visible{display:block}
+.submission-status.success{color:#38852e}
+.submission-status.error{color:#c14a45}
 
 
 .voice-choice{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;color:#526777;font-weight:700}
@@ -188,7 +192,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:15px}
   <section class="section" id="finishStep">
     <div class="section-head"><div class="num">★</div><h2>Well done!</h2></div>
     <p>You've finished your town homework. Check that you have completed all the activities.</p>
-    <div class="actions"><button class="green" onclick="submitResults()">Submit results</button><button class="secondary" onclick="window.print()">Print homework</button></div>
+    <div class="actions"><button class="green" onclick="submitResults()">Submit Results</button><button class="secondary" onclick="window.print()">Print homework</button></div>
+    <div class="submission-status" id="submissionStatus" aria-live="polite"></div>
     <div id="finalResult" aria-live="polite"></div>
   </section>
 
@@ -234,6 +239,9 @@ const translations=[
  ["В парке есть игровая площадка и кафе.","In the park there’s a playground and a café."]
 ];
 let checked={vocab:false,map:false,quiz:false},listenIndex=0,translationIndex=0,flipped=false,translationOrder=[0,1,2,3,4,5];
+const webAppUrl='https://script.google.com/macros/s/AKfycbwPTqHGfAnL8tFUJ8A9LM6Kp2XDx8dyICSOufLuagbBvaw9RiQd8AMLdtKMmYxf0nUx/exec';
+const submissionStatus=document.getElementById("submissionStatus");
+let submissionInProgress=false,submittedPayload=null;
 function buildVocab(){document.getElementById("vocabGrid").innerHTML=vocab.map((v,i)=>`<div class="word-card"><div class="emoji">${v.emoji}</div><div><div class="scramble">${v.letters}</div><input class="answer" id="v${i}" placeholder="Write the word" autocomplete="off"><div class="feedback" id="vf${i}"></div></div></div>`).join("");}
 
 function buildMap(){
@@ -338,7 +346,34 @@ function renderTranslation(){let pair=translations[translationOrder[translationI
 function flipCard(){flipped=!flipped;renderTranslation();}
 function moveTranslation(d){translationIndex=(translationIndex+d+translations.length)%translations.length;flipped=false;renderTranslation();}
 function shuffleTranslations(){for(let i=translationOrder.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[translationOrder[i],translationOrder[j]]=[translationOrder[j],translationOrder[i]]}translationIndex=0;flipped=false;renderTranslation();}
-function submitResults(){let name=document.getElementById("studentName").value.trim()||"Student";let n=Object.values(checked).filter(Boolean).length;document.getElementById("finalResult").innerHTML=`<div class="score">Well done, ${escapeHtml(name)}! You checked ${n} of 3 scored activities. ${n===3?"Your homework is complete!":"You can finish the remaining activities and check again."}</div>`;}
+async function submitResults(){
+ if(submissionInProgress)return;
+ const name=document.getElementById("studentName").value.trim();
+ if(!name){document.getElementById("studentName").focus();submissionStatus.textContent="Please enter your name.";submissionStatus.className="submission-status visible error";return;}
+ const vocabAnswers=vocab.map((item,i)=>({answer:document.getElementById("v"+i).value.trim(),correct:item.answer}));
+ const mapAnswerRows=Object.keys(mapAnswers).map(number=>{const slot=document.querySelector(`.answer-slot[data-number="${number}"]`);return {number,answer:slot.dataset.value||"",correct:mapAnswers[number]};});
+ const quizAnswers=questions.map((question,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`);return {number:i+1,answer:selected?question[1][Number(selected.value)]:"",correct:question[1][question[2]]};});
+ const answerLines=[
+  "Vocabulary: "+vocabAnswers.map((item,i)=>`${i+1}: ${item.answer||"(blank)"}`).join("; "),
+  "Map: 1: café; "+mapAnswerRows.map(item=>`${item.number}: ${item.answer||"(blank)"}`).join("; "),
+  "Reading: "+quizAnswers.map(item=>`${item.number}: ${item.answer||"(blank)"}`).join("; ")
+ ];
+ const score=vocabAnswers.filter(item=>item.answer.toLowerCase()===item.correct).length
+  +mapAnswerRows.filter(item=>item.answer===item.correct).length
+  +quizAnswers.filter(item=>item.answer===item.correct).length;
+ const payload=new URLSearchParams({student:name,unit:"Unit 3",section:"Homework",exercise:"My Town",answers:answerLines.join(" | "),score:score+"/15"}).toString();
+ const checkedCount=Object.values(checked).filter(Boolean).length;
+ document.getElementById("finalResult").innerHTML=`<div class="score">Well done, ${escapeHtml(name)}! You checked ${checkedCount} of 3 scored activities. ${checkedCount===3?"Your homework is complete!":"You can finish the remaining activities and check again."} Score: ${score} / 15</div>`;
+ if(payload===submittedPayload){submissionStatus.textContent="Results submitted successfully!";submissionStatus.className="submission-status visible success";return;}
+ submissionInProgress=true;submissionStatus.textContent="Submitting results…";submissionStatus.className="submission-status visible";
+ try{
+  const response=await fetch(webAppUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:payload});
+  if(response.type!=="opaque"&&!response.ok)throw new Error("Submission failed");
+  submittedPayload=payload;submissionStatus.textContent="Results submitted successfully!";submissionStatus.className="submission-status visible success";
+ }catch(error){
+  submissionStatus.textContent="Sorry, the results could not be submitted. Please try again.";submissionStatus.className="submission-status visible error";
+ }finally{submissionInProgress=false;}
+}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 const stepIds=["part1","part2","part3","part4","part5","finishStep"];
