@@ -8,7 +8,9 @@
 :root{font-family:Arial,sans-serif;color:#1f3552;background:#eef3f8}
 body{margin:0}.container{max-width:1000px;margin:auto;padding:48px 24px;text-align:center}
 h1{font-size:clamp(2rem,5vw,3.25rem);margin:0 0 10px}.subtitle{color:#5f6d7a;font-size:1.1rem;margin:0 0 36px}
-.message{background:#fff;border-radius:22px;padding:34px;box-shadow:0 8px 20px rgba(0,0,0,.08);font-size:1.1rem}
+.exercise{display:block;max-width:560px;margin:0 auto;background:#fff;border-radius:22px;padding:28px 22px;text-decoration:none;color:inherit;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
+.exercise:hover,.exercise:focus-visible{transform:translateY(-4px);box-shadow:0 12px 25px rgba(0,0,0,.12);outline:none}
+.exercise-title{font-size:1.35rem;font-weight:bold}.exercise-description{color:#5f6d7a;margin:10px 0 0}
 .back{display:block;width:max-content;margin:35px auto 0;background:#2869d8;color:#fff;padding:12px 22px;border-radius:16px;text-decoration:none;font-weight:bold}
 </style>
 </head>
@@ -16,7 +18,10 @@ h1{font-size:clamp(2rem,5vw,3.25rem);margin:0 0 10px}.subtitle{color:#5f6d7a;fon
 <main class="container">
 <h1>🎮 Super Minds 2 • Unit 4</h1>
 <p class="subtitle">Game 1</p>
-<div class="message">Game 1 content will appear here.</div>
+<a class="exercise" href="Pete_the_Cat_Banana_Adventure_v2.html">
+<div class="exercise-title">🐱 Pete the Cat and the Bad Banana</div>
+<p class="exercise-description">Open the interactive exercise</p>
+</a>
 <a class="back" href="../index.html">← Back to Games</a>
 </main>
 </body>
