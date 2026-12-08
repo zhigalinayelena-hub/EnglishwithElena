@@ -20,6 +20,7 @@ h2{font-size:1.35rem;margin:0 0 15px}.word-bank{display:flex;flex-wrap:wrap;gap:
 .target.has-word .answer{background:#eaf3ff;color:#1f3552}.target.correct{border-color:#219653;background:#f0fff5}.target.incorrect{border-color:#d84343;background:#fff4f4}.target .result{min-height:21px;font-size:.9rem;font-weight:bold;margin-top:7px}.target.correct .result{color:#168344}.target.incorrect .result{color:#c33333}
 .controls{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px 0 0}.button{border:0;border-radius:12px;background:#2869d8;color:#fff;padding:13px 24px;font-weight:bold;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}.button:hover{background:#1e56b5}.button.secondary{background:#fff;color:#2869d8;border:2px solid #2869d8}.score{background:#fff;border-radius:12px;padding:12px 18px;font-size:1.05rem;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.07)}
 .feedback{text-align:center;min-height:31px;margin-top:16px;font-size:1.15rem;font-weight:bold}.feedback.good{color:#168344}.feedback.try{color:#c33333}.back{display:inline-block;margin-top:22px;color:#2869d8;text-decoration:none;font-weight:bold}.back:hover{text-decoration:underline}
+#submissionStatus{flex:1 0 100%;margin:0;padding:16px;border:3px solid;border-radius:14px;font-size:clamp(1.2rem,2.5vw,1.5rem);line-height:1.45;white-space:pre-line;box-shadow:0 4px 12px rgba(0,0,0,.08)}#submissionStatus.good{background:#e9f9ef;border-color:#219653;color:#126b38}#submissionStatus.try{background:#fff0ee;border-color:#d84343;color:#a32424}
 @media(max-width:900px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:540px){.container{padding:25px 14px 36px}.panel{padding:16px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.picture{height:112px}.word{padding:9px 11px;font-size:.95rem}}
 </style>
 </head>
@@ -82,9 +83,9 @@ h2{font-size:1.35rem;margin:0 0 15px}.word-bank{display:flex;flex-wrap:wrap;gap:
     <button class="button secondary" id="retryButton" type="button">Try again</button>
     <div class="score" id="score" aria-live="polite">Score: 0/10</div>
     <button class="button secondary" id="submitButton" type="button" hidden>Submit results</button>
+    <div class="feedback" id="submissionStatus" aria-live="assertive"></div>
   </div>
   <div class="feedback" id="feedback" aria-live="polite"></div>
-  <div class="feedback" id="submissionStatus" aria-live="polite"></div>
   <a class="back" href="index.html">← Back to Vocabulary</a>
 </main>
 <script>
@@ -168,21 +169,29 @@ h2{font-size:1.35rem;margin:0 0 15px}.word-bank{display:flex;flex-wrap:wrap;gap:
   function reset(){
     bank.replaceChildren(...words.map(makeWord));
     targets.forEach(target => {delete target.dataset.word;target.querySelector('.answer').textContent='Drop a word here';target.querySelector('.result').textContent='';target.classList.remove('has-word','correct','incorrect','drag-over');});
-    clearSelection();checked=false;score.textContent='Score: 0/10';feedback.textContent='';feedback.className='feedback';submitButton.hidden=true;submissionStatus.textContent='';submissionStatus.className='feedback';
+    clearSelection();checked=false;score.textContent='Score: 0/10';feedback.textContent='';feedback.className='feedback';submitButton.hidden=true;submitButton.disabled=false;submitButton.textContent='Submit results';submissionStatus.textContent='';submissionStatus.className='feedback';
   }
+  let submissionInProgress = false;
   submitButton.addEventListener('click', async () => {
+    if(submissionInProgress || submitButton.disabled) return;
     const name = studentName.value.trim();
     if(!name){studentName.focus();submissionStatus.textContent='Please enter your name.';submissionStatus.className='feedback try';return;}
     const answers = targets.map(target => `${target.dataset.letter}: ${target.dataset.word || 'No answer'}`).join('; ');
     const points = targets.filter(target => target.dataset.word === target.dataset.answer).length;
     const data = new URLSearchParams({student:name,unit:'Unit 4',section:'Vocabulary',exercise:'Exercise 1',answers,score:`${points}/10`});
+    submissionInProgress = true;
     submitButton.disabled = true;
     submissionStatus.textContent = '';
     try{
-      await fetch(webAppUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:data.toString()});
-      submissionStatus.textContent='Results submitted successfully!';submissionStatus.className='feedback good';
+      const response = await fetch(webAppUrl,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:data.toString()});
+      if(!response.ok) throw new Error(`Submission failed with status ${response.status}`);
+      submitButton.disabled = true;
+      submitButton.textContent='✓ Results submitted';
+      submissionStatus.textContent='✅ Your results have been submitted successfully!\nYour score has been sent to your teacher.';submissionStatus.className='feedback good';
     }catch(error){
-      submissionStatus.textContent='Sorry, the results could not be submitted. Please try again.';submissionStatus.className='feedback try';submitButton.disabled=false;
+      submissionStatus.textContent='⚠️ Your results were not submitted.\nPlease try again.';submissionStatus.className='feedback try';submitButton.disabled=false;
+    }finally{
+      submissionInProgress = false;
     }
   });
   document.getElementById('checkButton').addEventListener('click',checkAnswers);
