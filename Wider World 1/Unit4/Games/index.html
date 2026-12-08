@@ -8,6 +8,10 @@
 :root{font-family:Arial,sans-serif;color:#1f3552;background:#eef3f8}
 body{margin:0}.container{max-width:1000px;margin:auto;padding:48px 24px;text-align:center}
 h1{font-size:clamp(2rem,5vw,3.25rem);margin:0 0 10px}.subtitle{color:#5f6d7a;font-size:1.1rem;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:left}
+.card{display:block;background:#fff;border-radius:22px;padding:26px 20px;text-decoration:none;color:inherit;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(0,0,0,.12)}
+.emoji{font-size:2.8rem;margin-bottom:10px}.title{font-size:1.35rem;font-weight:bold}.detail{margin:9px 0 0;color:#5f6d7a}
 .back{display:block;width:max-content;margin:35px auto 0;background:#2869d8;color:#fff;padding:12px 22px;border-radius:22px;text-decoration:none;font-weight:bold;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
 .back:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(0,0,0,.12)}
 </style>
@@ -16,6 +20,13 @@ h1{font-size:clamp(2rem,5vw,3.25rem);margin:0 0 10px}.subtitle{color:#5f6d7a;fon
 <div class="container">
   <h1>📚 Wider World 1 • Unit 4</h1>
   <p class="subtitle">Games</p>
+  <main class="grid" aria-label="Unit 4 games">
+    <a class="card" href="christmas-grammar-challenge.html">
+      <div class="emoji" aria-hidden="true">🎄</div>
+      <div class="title">Christmas Grammar Challenge</div>
+      <p class="detail">Test your grammar in a festive challenge.</p>
+    </a>
+  </main>
   <a class="back" href="../index.html">← Back to Unit 4</a>
 </div>
 </body>
