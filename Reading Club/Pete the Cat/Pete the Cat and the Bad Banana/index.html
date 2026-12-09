@@ -5,14 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pete the Cat and the Bad Banana — Reading Club</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#1f3552}.container{max-width:1000px;margin:auto;padding:40px 20px}h1{text-align:center;font-size:clamp(2rem,5vw,3rem);margin:0 0 10px}.subtitle{text-align:center;color:#666;font-size:1.2rem;margin:0 0 36px}.actions{text-align:center;margin-top:32px}.button{display:inline-block;background:#1f3552;color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:bold}.button:hover{background:#31577f}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#1f3552}.container{max-width:1120px;margin:auto;padding:28px 18px 40px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.button{display:inline-block;background:#1f3552;color:#fff;text-decoration:none;padding:11px 17px;border-radius:12px;font-weight:bold}.button:hover{background:#31577f}.crumb{color:#667990;font-size:.95rem}h1{text-align:center;font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0 6px}.subtitle{text-align:center;color:#667990;font-size:1.05rem;margin:0 0 22px}.activity-shell{overflow:hidden;background:#fff;border:1px solid #d5e0eb;border-radius:20px;box-shadow:0 8px 24px #1f355212;padding:clamp(8px,2vw,16px)}iframe{display:block;width:100%;height:1660px;border:0;border-radius:14px;background:#fffdf7}@media(max-width:650px){.container{padding:12px 8px 24px}.topbar{align-items:flex-start;flex-direction:column}.activity-shell{padding:4px;border-radius:14px}iframe{height:1840px;border-radius:10px}}
 </style>
 </head>
 <body>
 <main class="container">
+  <nav class="topbar" aria-label="Chapter navigation">
+    <a class="button" href="../index.html">← Pete the Cat stories</a>
+    <span class="crumb">Reading Club&nbsp; / &nbsp;Pete the Cat</span>
+  </nav>
   <h1>Pete the Cat and the Bad Banana</h1>
-  <p class="subtitle">Pete the Cat</p>
-  <div class="actions"><a class="button" href="../index.html">Back to Pete the Cat stories</a></div>
+  <p class="subtitle">Pete the Cat's Recipe Kitchen</p>
+  <section class="activity-shell" aria-label="Interactive recipe activity">
+    <iframe src="recipe-kitchen.html" title="Pete the Cat's interactive banana recipe kitchen" loading="eager" allow="fullscreen"></iframe>
+  </section>
 </main>
 </body>
 </html>
