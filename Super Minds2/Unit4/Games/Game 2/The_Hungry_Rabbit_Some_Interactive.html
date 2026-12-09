@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hungry Rabbit – Some</title>
+<style>
+:root{--ink:#24345d;--orange:#f58a19;--green:#4c9847;--cream:#fff8e9;--blue:#dff2ff}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 14px;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(135deg,#e7f6ff,#fff6e6);min-height:100vh}
+main{max-width:900px;margin:auto;background:#fffdf7;border:4px solid #8cc9e8;border-radius:26px;padding:clamp(16px,3vw,30px);box-shadow:0 6px 0 #c6e7f5}
+header{text-align:center;background:#fff0c9;border:3px solid #efbd60;border-radius:20px;padding:16px;margin-bottom:20px}
+.rabbit{font-size:58px;line-height:1.2}
+h1{font-size:clamp(25px,5vw,38px);margin:6px 0;color:#18316d}
+.instructions{font-size:clamp(17px,2.6vw,21px);line-height:1.45;margin:8px auto 0;max-width:680px}
+.instructions strong{color:#e56f0b}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0}
+.carrot{border:2px solid #e8ad65;border-radius:48% 48% 24% 24%;background:#fff8e9;min-height:135px;padding:8px 5px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:.15s}
+.carrot:hover{transform:translateY(-3px);background:#fff0d9}
+.carrot:focus-visible,button:focus-visible{outline:3px solid #315ec1;outline-offset:3px}
+.carrot.selected{background:#e8f4dc;border:3px solid var(--green);transform:translateY(-2px)}
+.leaves{font-size:22px;line-height:18px;color:#38843b}
+.root-shape{width:37px;height:53px;background:linear-gradient(90deg,#ffb94e,#f47b16 65%,#e9680d);clip-path:polygon(0 0,100% 0,50% 100%)}
+.word{font-weight:700;font-size:17px;text-align:center;overflow-wrap:anywhere}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button.action{border:0;border-radius:12px;padding:13px 23px;font-size:17px;font-weight:bold;cursor:pointer}
+#check{background:#2863bd;color:white}#reset{background:#fff0d4;color:#633b13;border:2px solid #e8bd7d}
+#feedback{font-size:18px;font-weight:bold;min-height:28px;margin:14px 0 4px}
+#count{color:#52627e;font-size:14px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.carrot{min-height:118px}.word{font-size:15px}}
+@media(max-width:360px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="rabbit" aria-hidden="true">🐰 🥕</div>
+ <h1>The rabbit is hungry!</h1>
+ <p class="instructions">The rabbit eats only the carrots with words we can use with <strong>SOME</strong>.<br><b>Click on all the carrots it can eat!</b></p>
+</header>
+<section class="grid" id="carrot-grid" aria-label="Choose the carrots"></section>
+<div class="controls">
+ <button class="action" id="check">Check</button>
+ <button class="action" id="reset">Try again</button>
+</div>
+<p id="feedback" aria-live="polite"></p>
+<p id="count">Selected carrots: 0</p>
+</main>
+<script>
+(() => {
+ const foods = [
+  ['apple',false],['eggs',true],['milk',true],['bread',true],
+  ['grapes',true],['juice',true],['lemon',false],['sausage',false],
+  ['banana',false],['water',true],['rice',true],['tea',true],
+  ['tomato',false],['sandwich',false]
+ ];
+ const grid=document.getElementById('carrot-grid');
+ const feedback=document.getElementById('feedback');
+ const count=document.getElementById('count');
+ const chosen=new Set();
+ foods.forEach(([word])=>{
+  const b=document.createElement('button');
+  b.type='button'; b.className='carrot'; b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label',word);
+  b.innerHTML='<span class="leaves" aria-hidden="true">♣</span><span class="root-shape" aria-hidden="true"></span><span class="word"></span>';
+  b.querySelector('.word').textContent=word;
+  b.addEventListener('click',()=>{
+   if(chosen.has(word)){chosen.delete(word);b.classList.remove('selected');b.setAttribute('aria-pressed','false')}
+   else{chosen.add(word);b.classList.add('selected');b.setAttribute('aria-pressed','true')}
+   count.textContent='Selected carrots: '+chosen.size; feedback.textContent='';
+  });
+  grid.appendChild(b);
+ });
+ document.getElementById('check').addEventListener('click',()=>{
+  const answers=foods.filter(x=>x[1]).map(x=>x[0]);
+  const ok=answers.every(x=>chosen.has(x)) && [...chosen].every(x=>answers.includes(x));
+  if(ok){feedback.textContent='🐰 Yum, yum! The rabbit is happy! Well done!';feedback.style.color='#268044'}
+  else{feedback.textContent='🐰 Not quite! Try again. The rabbit is still hungry!';feedback.style.color='#b45309'}
+ });
+ document.getElementById('reset').addEventListener('click',()=>{
+  chosen.clear();
+  grid.querySelectorAll('.carrot').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')});
+  count.textContent='Selected carrots: 0';feedback.textContent='';
+ });
+})();
+</script>
+</body>
+</html>
