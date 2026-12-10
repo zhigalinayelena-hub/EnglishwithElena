@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pete the Cat and the Bad Banana — Reading Club</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#1f3552}.container{max-width:1120px;margin:auto;padding:28px 18px 40px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.button{display:inline-block;background:#1f3552;color:#fff;text-decoration:none;padding:11px 17px;border-radius:12px;font-weight:bold}.button:hover{background:#31577f}.crumb{color:#667990;font-size:.95rem}h1{text-align:center;font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0 6px}.subtitle{text-align:center;color:#667990;font-size:1.05rem;margin:0 0 22px}.activity-shell{overflow:hidden;background:#fff;border:1px solid #d5e0eb;border-radius:20px;box-shadow:0 8px 24px #1f355212;padding:clamp(8px,2vw,16px)}iframe{display:block;width:100%;height:1660px;border:0;border-radius:14px;background:#fffdf7}@media(max-width:650px){.container{padding:12px 8px 24px}.topbar{align-items:flex-start;flex-direction:column}.activity-shell{padding:4px;border-radius:14px}iframe{height:1840px;border-radius:10px}}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#1f3552}.container{max-width:1120px;margin:auto;padding:28px 18px 40px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}.button{display:inline-block;background:#1f3552;color:#fff;text-decoration:none;padding:11px 17px;border-radius:12px;font-weight:bold}.button:hover{background:#31577f}.crumb{color:#667990;font-size:.95rem}h1{text-align:center;font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0 6px}.subtitle{text-align:center;color:#667990;font-size:1.05rem;margin:0 0 22px}.game-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 24px}.game-card{display:flex;min-height:120px;flex-direction:column;justify-content:center;gap:8px;padding:20px;background:#fff;border:1px solid #d5e0eb;border-radius:18px;box-shadow:0 6px 18px #1f355210;color:#1f3552;text-decoration:none;transition:transform .18s,box-shadow .18s}.game-card:hover,.game-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #1f35521f;outline:3px solid #9bc9e6;outline-offset:2px}.game-card strong{font-size:1.15rem}.game-card span{color:#667990}.activity-shell{overflow:hidden;background:#fff;border:1px solid #d5e0eb;border-radius:20px;box-shadow:0 8px 24px #1f355212;padding:clamp(8px,2vw,16px)}iframe{display:block;width:100%;height:1660px;border:0;border-radius:14px;background:#fffdf7}@media(max-width:650px){.container{padding:12px 8px 24px}.topbar{align-items:flex-start;flex-direction:column}.activity-shell{padding:4px;border-radius:14px}iframe{height:1840px;border-radius:10px}}
 </style>
 </head>
 <body>
@@ -15,10 +15,11 @@
     <span class="crumb">Reading Club&nbsp; / &nbsp;Pete the Cat</span>
   </nav>
   <h1>Pete the Cat and the Bad Banana</h1>
-  <p class="subtitle">Pete the Cat's Recipe Kitchen</p>
-  <section class="activity-shell" aria-label="Interactive recipe activity">
-    <iframe src="recipe-kitchen.html" title="Pete the Cat's interactive banana recipe kitchen" loading="eager" allow="fullscreen"></iframe>
-  </section>
+  <p class="subtitle">Choose a game to play.</p>
+  <nav class="game-list" aria-label="Pete the Cat and the Bad Banana games">
+    <a class="game-card" href="game-1.html"><strong>Game 1</strong><span>Pete the Cat's Recipe Kitchen</span></a>
+    <a class="game-card" href="game-2.html"><strong>Game 2</strong><span>Pete the Cat Banana Adventure</span></a>
+  </nav>
 </main>
 </body>
 </html>
