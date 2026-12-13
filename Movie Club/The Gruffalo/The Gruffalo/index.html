@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Gruffalo — Story Folder</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#1f3552}.container{max-width:1000px;margin:auto;padding:40px 20px}h1{text-align:center;font-size:clamp(2rem,5vw,3rem);margin:0 0 10px}.subtitle{text-align:center;color:#666;font-size:1.2rem;margin:0 0 36px}.actions{text-align:center;margin-top:32px}.button{display:inline-block;background:#1f3552;color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:bold}.button:hover{background:#31577f}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:#1f3552}.container{max-width:1000px;margin:auto;padding:40px 20px}h1{text-align:center;font-size:clamp(2rem,5vw,3rem);margin:0 0 10px}.subtitle{text-align:center;color:#666;font-size:1.2rem;margin:0 0 36px}.activity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}.activity-card{display:flex;min-height:180px;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px;border-radius:22px;text-decoration:none;text-align:center;transition:transform .2s,box-shadow .2s}.activity-card:hover,.activity-card:focus-visible{transform:translateY(-4px);outline:3px solid #d7b86d;outline-offset:3px}.quiz-card{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(145deg,#173e2d,#0c2d22 74%);border:1px solid #c39b52;box-shadow:0 9px 22px rgba(13,40,28,.2),inset 0 0 0 4px rgba(216,179,103,.12);color:#f8edcf}.quiz-card::before,.quiz-card::after{position:absolute;z-index:-1;color:rgba(222,190,117,.42);pointer-events:none}.quiz-card::before{content:"❧";top:15px;left:18px;font-size:1.15rem;transform:rotate(-25deg)}.quiz-card::after{content:"✦";right:22px;bottom:18px;font-size:.8rem;color:rgba(222,190,117,.55)}.quiz-icon{width:64px;height:52px;display:grid;place-items:center;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}.quiz-icon svg{display:block;width:52px;height:52px}.activity-title{font-family:Georgia,"Palatino Linotype",Palatino,serif;font-size:1.65rem;font-weight:600;letter-spacing:.02em;color:#f6e8c1;text-shadow:0 2px 3px rgba(0,0,0,.32)}.activity-label{color:#d8c895;font-family:Georgia,"Palatino Linotype",Palatino,serif;font-size:.98rem;font-style:italic}.quiz-card:hover,.quiz-card:focus-visible{box-shadow:0 14px 28px rgba(13,40,28,.28),inset 0 0 0 4px rgba(216,179,103,.2)}@media(max-width:480px){.activity-grid{grid-template-columns:1fr}.activity-title{font-size:1.5rem}}.actions{text-align:center;margin-top:32px}.button{display:inline-block;background:#1f3552;color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:bold}.button:hover{background:#31577f}
 </style>
 </head>
 <body>
 <main class="container">
   <h1>The Gruffalo</h1>
-  <p class="subtitle">Story folder</p>
+  <p class="subtitle">Choose a story folder or activity.</p>
+  <section class="activity-grid" aria-label="The Gruffalo folders and activities">
+    <a class="activity-card quiz-card" href="The%20Quiz/index.html" aria-label="Open The Quiz">
+      <span class="quiz-icon" aria-hidden="true"><svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg"><path d="M14 8h24a4 4 0 0 1 4 4v31H10V12a4 4 0 0 1 4-4z" fill="#d5ad5d" stroke="#f0d58b" stroke-width="2"/><path d="M19 8V5h14v3" fill="none" stroke="#f0d58b" stroke-linecap="round" stroke-width="3"/><path d="M17 19h14M17 25h10M17 34l4 4 8-9" fill="none" stroke="#fff0c4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M38 17l1.5 3.5L43 22l-3.5 1.5L38 27l-1.5-3.5L33 22l3.5-1.5z" fill="#f8e7ae"/></svg></span>
+      <span class="activity-title">The Quiz</span>
+      <span class="activity-label">Open interactive quiz</span>
+    </a>
+  </section>
   <div class="actions"><a class="button" href="../index.html">Back to The Gruffalo</a></div>
 </main>
 </body>
